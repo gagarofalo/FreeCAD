@@ -170,10 +170,23 @@ class Sprocket:
             "Thickness as stated in the reference specification",
             "0.11 in",
         )
+        if not hasattr(obj, "_Version"):
+            # Version 1 draws each roller seat as one arc and fixes the rising flank of the teeth.
+            # Sprockets restored from older documents keep the previous profile (version 0), so
+            # the edges of the profile, and every reference to them, stay the same.
+            obj.addProperty("App::PropertyInteger", "_Version", "Sprocket", locked=True)
+            obj._Version = 0 if is_restore else 1
+            obj.setPropertyStatus("_Version", ["Hidden", "ReadOnly"])
 
     def execute(self, obj):
         w = fcsprocket.FCWireBuilder()
-        sprocket.CreateSprocket(w, obj.Pitch.Value, obj.NumberOfTeeth, obj.RollerDiameter.Value)
+        sprocket.CreateSprocket(
+            w,
+            obj.Pitch.Value,
+            obj.NumberOfTeeth,
+            obj.RollerDiameter.Value,
+            legacy_profile=obj._Version < 1,
+        )
 
         sprocketw = Part.Wire([o.toShape() for o in w.wire])
         obj.Shape = sprocketw

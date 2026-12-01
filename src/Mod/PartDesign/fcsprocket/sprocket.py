@@ -20,7 +20,7 @@
 from math import cos, sin, tan, sqrt, radians, atan, asin, degrees
 
 
-def CreateSprocket(w, P, N, Dr):
+def CreateSprocket(w, P, N, Dr, legacy_profile=False):
     """
     Create a sprocket
 
@@ -28,6 +28,12 @@ def CreateSprocket(w, P, N, Dr):
     P is the chain pitch
     N is the number of teeth
     Dr is the roller diameter
+    legacy_profile draws the profile of earlier versions, so that sprockets in older documents,
+    and every reference to the edges of their profiles, do not change:
+    - each roller seat is two arcs that meet at the bottom of the gullet. The geometry is the
+      same as one arc, but the profile has one more edge per tooth.
+    - the line and the arc of the rising flank are swapped on every tooth but the first. That
+      shape is wrong, the teeth are not symmetric.
 
     Remaining variables can be found in Standard Handbook of Chains
     """
@@ -98,9 +104,11 @@ def CreateSprocket(w, P, N, Dr):
     w.arc(p3, F, 0)
     w.line(p2)
     w.arc(p1, E, 1)
+    if legacy_profile:
+        w.arc(p0, R, 1)
 
     # ---- Mirror -----
-    # the roller seat is a single arc from p1 to its mirror p5
+    # unless legacy_profile, the roller seat is a single arc from p1 to its mirror p5
     w.arc(p5, R, 1)
     w.arc(p6, E, 1)
     w.line(p7)
@@ -113,11 +121,17 @@ def CreateSprocket(w, P, N, Dr):
         w.arc(rotate(p3, alpha * n), F, 0)
         w.line(rotate(p2, alpha * n))
         w.arc(rotate(p1, alpha * n), E, 1)
+        if legacy_profile:
+            w.arc(rotate(p0, alpha * n), R, 1)
 
         # rising gullet slope
         w.arc(rotate(p5, alpha * n), R, 1)
-        w.arc(rotate(p6, alpha * n), E, 1)
-        w.line(rotate(p7, alpha * n))
+        if legacy_profile:
+            w.line(rotate(p6, alpha * n))
+            w.arc(rotate(p7, alpha * n), E, 0)
+        else:
+            w.arc(rotate(p6, alpha * n), E, 1)
+            w.line(rotate(p7, alpha * n))
         w.arc(rotate(p8, alpha * n), F, 0)
 
     w.close()

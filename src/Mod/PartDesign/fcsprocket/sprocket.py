@@ -98,9 +98,9 @@ def CreateSprocket(w, P, N, Dr):
     w.arc(p3, F, 0)
     w.line(p2)
     w.arc(p1, E, 1)
-    w.arc(p0, R, 1)
 
     # ---- Mirror -----
+    # the roller seat is a single arc from p1 to its mirror p5
     w.arc(p5, R, 1)
     w.arc(p6, E, 1)
     w.line(p7)
@@ -113,7 +113,6 @@ def CreateSprocket(w, P, N, Dr):
         w.arc(rotate(p3, alpha * n), F, 0)
         w.line(rotate(p2, alpha * n))
         w.arc(rotate(p1, alpha * n), E, 1)
-        w.arc(rotate(p0, alpha * n), R, 1)
 
         # rising gullet slope
         w.arc(rotate(p5, alpha * n), R, 1)

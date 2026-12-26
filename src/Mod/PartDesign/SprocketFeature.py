@@ -150,6 +150,12 @@ class Sprocket:
 
     def onDocumentRestored(self, obj):
         """hook used to migrate older versions of this object"""
+        # A document edited in an older version can have both properties: ToothWidth is then kept.
+        if hasattr(obj, "Thickness") and not hasattr(obj, "ToothWidth"):
+            # Renaming also updates expressions in this document that refer to it directly.
+            obj.setPropertyStatus("Thickness", "-LockDynamic")
+            obj.renameProperty("Thickness", "ToothWidth")
+            obj.setPropertyStatus("ToothWidth", "LockDynamic")
         self._ensure_properties(obj, is_restore=True)
 
     def _ensure_properties(self, obj, is_restore):
@@ -166,8 +172,8 @@ class Sprocket:
         ensure_property("App::PropertyLength", "RollerDiameter", "Roller Diameter", "0.20 in")
         ensure_property(
             "App::PropertyLength",
-            "Thickness",
-            "Thickness as stated in the reference specification",
+            "ToothWidth",
+            "Tooth width as stated in the reference specification",
             "0.11 in",
         )
         if not hasattr(obj, "_Version"):
@@ -280,7 +286,7 @@ class SprocketTaskPanel:
         self.obj.Pitch = self.form.Quantity_Pitch.text()
         self.obj.RollerDiameter = self.form.Quantity_RollerDiameter.text()
         self.obj.SprocketReference = self.form.comboBox_SprocketReference.currentIndex()
-        self.obj.Thickness = self.form.Quantity_Thickness.text()
+        self.obj.ToothWidth = self.form.Quantity_Thickness.text()
 
     def transferFrom(self):
         """
@@ -290,7 +296,7 @@ class SprocketTaskPanel:
         self.form.Quantity_Pitch.setText(self.obj.Pitch.UserString)
         self.form.Quantity_RollerDiameter.setText(self.obj.RollerDiameter.UserString)
         self.form.comboBox_SprocketReference.setCurrentText(self.obj.SprocketReference)
-        self.form.Quantity_Thickness.setText(self.obj.Thickness.UserString)
+        self.form.Quantity_Thickness.setText(self.obj.ToothWidth.UserString)
 
     def pitchChanged(self, value):
         self.obj.Pitch = value
@@ -300,11 +306,11 @@ class SprocketTaskPanel:
     def sprocketReferenceChanged(self, size):
         self.obj.Pitch = str(Sprocket.SprocketReferenceRollerTable[size][0]) + " in"
         self.obj.RollerDiameter = str(Sprocket.SprocketReferenceRollerTable[size][1]) + " in"
-        self.obj.Thickness = str(Sprocket.SprocketReferenceRollerTable[size][2]) + " in"
+        self.obj.ToothWidth = str(Sprocket.SprocketReferenceRollerTable[size][2]) + " in"
         self.obj.SprocketReference = self.obj.getEnumerationsOfProperty("SprocketReference")[size]
         self.form.Quantity_Pitch.setText(self.obj.Pitch.UserString)
         self.form.Quantity_RollerDiameter.setText(self.obj.RollerDiameter.UserString)
-        self.form.Quantity_Thickness.setText(self.obj.Thickness.UserString)
+        self.form.Quantity_Thickness.setText(self.obj.ToothWidth.UserString)
         self.obj.Proxy.execute(self.obj)
         FreeCAD.Gui.ActiveDocument.ActiveView.sendMessage("ViewFit")
 
@@ -318,7 +324,7 @@ class SprocketTaskPanel:
         FreeCAD.Gui.ActiveDocument.ActiveView.sendMessage("ViewFit")
 
     def thicknessChanged(self, value):
-        self.obj.Thickness = str(value)
+        self.obj.ToothWidth = str(value)
         self.obj.Proxy.execute(self.obj)
 
     def getStandardButtons(self):

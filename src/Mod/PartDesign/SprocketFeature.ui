@@ -300,7 +300,7 @@
     </widget>
    </item>
    <item row="4" column="1">
-    <widget class="Gui::QuantitySpinBox" name="Quantity_Thickness">
+    <widget class="Gui::QuantitySpinBox" name="Quantity_ToothWidth">
      <property name="sizePolicy">
       <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
        <horstretch>0</horstretch>

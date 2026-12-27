@@ -28,7 +28,6 @@ from fcsprocket import sprocket
 if FreeCAD.GuiUp:
     import FreeCADGui
     from PySide import QtCore, QtGui
-    from FreeCADGui import PySideUic as uic
 
 __title__ = "PartDesign SprocketObject management"
 __author__ = "Adam Spontarelli"
@@ -153,10 +152,7 @@ class Sprocket:
         def ensure_property(type_, name, doc, default):
             if not hasattr(obj, name):
                 obj.addProperty(type_, name, "Sprocket", locked=True)
-                if callable(default):
-                    setattr(obj, name, default())
-                else:
-                    setattr(obj, name, default)
+                setattr(obj, name, default)
 
         ensure_property("App::PropertyInteger", "NumberOfTeeth", "Number of gear teeth", 50)
         ensure_property("App::PropertyLength", "Pitch", "Chain Pitch", "0.375 in")

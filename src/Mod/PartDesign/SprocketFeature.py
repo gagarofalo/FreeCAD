@@ -22,12 +22,13 @@
 # ***************************************************************************
 
 import FreeCAD, Part
+from PySide import QtCore
 from fcsprocket import fcsprocket
 from fcsprocket import sprocket
 
 if FreeCAD.GuiUp:
     import FreeCADGui
-    from PySide import QtCore, QtGui
+    from PySide import QtGui
 
 __title__ = "PartDesign SprocketObject management"
 __author__ = "Adam Spontarelli"
@@ -137,7 +138,7 @@ class Sprocket:
             "App::PropertyEnumeration",
             "SprocketReference",
             "Sprocket",
-            "Sprocket Reference",
+            QtCore.QT_TRANSLATE_NOOP("App::Property", "Sprocket reference"),
             locked=True,
         )
         obj.SprocketReference = list(self.sprockRef)
@@ -159,16 +160,33 @@ class Sprocket:
     def _ensure_properties(self, obj, is_restore):
         def ensure_property(type_, name, doc, default):
             if not hasattr(obj, name):
-                obj.addProperty(type_, name, "Sprocket", locked=True)
+                obj.addProperty(type_, name, "Sprocket", doc, locked=True)
                 setattr(obj, name, default)
 
-        ensure_property("App::PropertyInteger", "NumberOfTeeth", "Number of gear teeth", 50)
-        ensure_property("App::PropertyLength", "Pitch", "Chain Pitch", "0.375 in")
-        ensure_property("App::PropertyLength", "RollerDiameter", "Roller Diameter", "0.20 in")
+        ensure_property(
+            "App::PropertyInteger",
+            "NumberOfTeeth",
+            QtCore.QT_TRANSLATE_NOOP("App::Property", "Number of sprocket teeth"),
+            50,
+        )
+        ensure_property(
+            "App::PropertyLength",
+            "Pitch",
+            QtCore.QT_TRANSLATE_NOOP("App::Property", "Chain pitch"),
+            "0.375 in",
+        )
+        ensure_property(
+            "App::PropertyLength",
+            "RollerDiameter",
+            QtCore.QT_TRANSLATE_NOOP("App::Property", "Roller diameter"),
+            "0.20 in",
+        )
         ensure_property(
             "App::PropertyLength",
             "ToothWidth",
-            "Tooth width as stated in the reference specification",
+            QtCore.QT_TRANSLATE_NOOP(
+                "App::Property", "Tooth width as stated in the reference specification"
+            ),
             "0.11 in",
         )
         if not hasattr(obj, "_Version"):

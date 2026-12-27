@@ -89,7 +89,6 @@ set(PartDesign_GearScripts
 set(PartDesign_SprocketScripts
     fcsprocket/__init__.py
     fcsprocket/fcsprocket.py
-    fcsprocket/fcsprocketdialog.py
     fcsprocket/sprocket.py
 )
 

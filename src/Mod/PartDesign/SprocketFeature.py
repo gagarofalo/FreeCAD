@@ -142,6 +142,8 @@ class Sprocket:
             locked=True,
         )
         obj.SprocketReference = list(self.sprockRef)
+        # Matches the default dimensions. Set by index because the names are translated.
+        obj.SprocketReference = 1  # ANSI 35
         obj.Proxy = self
 
     def onDocumentRestored(self, obj):
@@ -187,7 +189,8 @@ class Sprocket:
             QtCore.QT_TRANSLATE_NOOP(
                 "App::Property", "Tooth width as stated in the reference specification"
             ),
-            "0.11 in",
+            # Older files without this property keep the previous default.
+            "0.11 in" if is_restore else "0.168 in",
         )
         if not hasattr(obj, "_Version"):
             # Version 1 draws each roller seat as one arc and fixes the rising flank of the teeth.

@@ -252,12 +252,6 @@
      <property name="unit" stdset="0">
       <string notr="true">in</string>
      </property>
-     <property name="decimals" stdset="0">
-      <number>3</number>
-     </property>
-     <property name="value" stdset="0">
-      <double>0.375000000000000</double>
-     </property>
     </widget>
    </item>
    <item row="3" column="0">
@@ -296,12 +290,6 @@
      <property name="unit" stdset="0">
       <string notr="true">in</string>
      </property>
-     <property name="decimals" stdset="0">
-      <number>3</number>
-     </property>
-     <property name="value" stdset="0">
-      <double>0.200000000000000</double>
-     </property>
     </widget>
    </item>
    <item row="4" column="0">
@@ -339,12 +327,6 @@
      </property>
      <property name="unit" stdset="0">
       <string notr="true">in</string>
-     </property>
-     <property name="decimals" stdset="0">
-      <number>3</number>
-     </property>
-     <property name="value" stdset="0">
-      <double>0.200000000000000</double>
      </property>
     </widget>
    </item>

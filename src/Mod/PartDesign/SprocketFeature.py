@@ -42,7 +42,6 @@ def makeSprocket(name):
     Sprocket(obj)
     if FreeCAD.GuiUp:
         ViewProviderSprocket(obj.ViewObject)
-    if FreeCAD.GuiUp:
         body = FreeCADGui.ActiveDocument.ActiveView.getActiveObject("pdbody")
         part = FreeCADGui.ActiveDocument.ActiveView.getActiveObject("part")
         if body:
@@ -171,7 +170,6 @@ class Sprocket:
         sprocketw = Part.Wire([o.toShape() for o in w.wire])
         obj.Shape = sprocketw
         obj.positionBySupport()
-        return
 
 
 class ViewProviderSprocket:
@@ -191,14 +189,11 @@ class ViewProviderSprocket:
 
     def setEdit(self, vobj, mode):
         taskd = SprocketTaskPanel(self.Object, mode)
-        taskd.obj = vobj.Object
-        taskd.update()
         FreeCADGui.Control.showDialog(taskd)
         return True
 
     def unsetEdit(self, vobj, mode):
         FreeCADGui.Control.closeDialog()
-        return
 
     def dumps(self):
         return None
@@ -246,7 +241,7 @@ class SprocketTaskPanel:
             self.thicknessChanged,
         )
 
-        self.update()
+        self.transferFrom()
 
         if mode == 0:
             if self.obj.recompute():
@@ -298,7 +293,7 @@ class SprocketTaskPanel:
             FreeCAD.Gui.ActiveDocument.ActiveView.sendMessage("ViewFit")
 
     def thicknessChanged(self, value):
-        self.obj.Thickness = str(value)
+        self.obj.Thickness = value
         self.obj.recompute()
 
     def getStandardButtons(self):
@@ -310,9 +305,6 @@ class SprocketTaskPanel:
         if button == QtGui.QDialogButtonBox.Apply:
             self.transferTo()
             self.obj.recompute()
-
-    def update(self):
-        self.transferFrom()
 
     def accept(self):
         self.transferTo()

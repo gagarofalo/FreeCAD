@@ -79,7 +79,6 @@ def CreateSprocket(w, P, N, Dr):
     y1 = PD / 2 - R * sin(radians(alpha))
 
     # ---- Segment 2 -----
-    alpha = 35 + 60 / N
     beta = 18 - 56 / N
     x2 = M - E * cos(radians(alpha - beta))
     y2 = T - E * sin(radians(alpha - beta)) + PD / 2

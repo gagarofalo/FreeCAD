@@ -68,8 +68,6 @@ def CreateSprocket(w, P, N, Dr):
         0.8 * cos(radians(18) - radians(56) / N) + 1.4 * cos(radians(17) - radians(64) / N) - 1.3025
     ) - (0.0015 * 25.4)
     PD = P / (sin(radians(180) / N))
-    # H = sqrt(F**2 - (1.4 * Dr - P/2)**2)
-    # OD = P * (0.6 + 1/tan(radians(180/N)))
 
     # The sprocket tooth gullet consists of four segments
     x0 = 0
@@ -81,12 +79,11 @@ def CreateSprocket(w, P, N, Dr):
     y1 = PD / 2 - R * sin(radians(alpha))
 
     # ---- Segment 2 -----
-    alpha = 35 + 60 / N
     beta = 18 - 56 / N
     x2 = M - E * cos(radians(alpha - beta))
     y2 = T - E * sin(radians(alpha - beta)) + PD / 2
 
-    # # ---- Segment 3 -----
+    # ---- Segment 3 -----
     y2o = y2 - PD / 2
     hyp = sqrt((-W - x2) ** 2 + (-V - y2o) ** 2)
     AP = sqrt(hyp**2 - F**2)
@@ -105,7 +102,6 @@ def CreateSprocket(w, P, N, Dr):
     A = 1 + m**2
     B = 2 * m * yf - 2 * W
     C = W**2 + yf**2 - F**2
-    # x4a = (-B - sqrt(B**2 - 4 * A * C)) / (2*A)
     # At the roller diameter limits the discriminant is zero, but rounding can
     # make it slightly negative.
     x4b = (-B + sqrt(max(0.0, B**2 - 4 * A * C))) / (2 * A)

@@ -58,7 +58,7 @@ class FCWireBuilder(object):
         self.pos = end
 
     def arc(self, p, r, sweep):
-        """ "Add an arc from self.pos to p which radius is r
+        """Add an arc from self.pos to p which radius is r
         sweep (0 or 1) determine the orientation of the arc
         """
         p = rotate(p, self.theta)

@@ -28,7 +28,6 @@ from fcsprocket import sprocket
 if FreeCAD.GuiUp:
     import FreeCADGui
     from PySide import QtCore, QtGui
-    from FreeCADGui import PySideUic as uic
 
 __title__ = "PartDesign SprocketObject management"
 __author__ = "Adam Spontarelli"
@@ -43,8 +42,6 @@ def makeSprocket(name):
     Sprocket(obj)
     if FreeCAD.GuiUp:
         ViewProviderSprocket(obj.ViewObject)
-    # FreeCAD.ActiveDocument.recompute()
-    if FreeCAD.GuiUp:
         body = FreeCADGui.ActiveDocument.ActiveView.getActiveObject("pdbody")
         part = FreeCADGui.ActiveDocument.ActiveView.getActiveObject("part")
         if body:
@@ -56,7 +53,7 @@ def makeSprocket(name):
 
 class CommandSprocket:
     """
-    the Fem Sprocket command definition
+    the Sprocket command definition
     """
 
     def GetResources(self):
@@ -88,10 +85,8 @@ class Sprocket:
     The Sprocket object
     """
 
-    """
-        ANSI B29.1-2011 standard roller chain sizes in USCS units (inches)
-        {size: [Pitch, Roller Diameter]}
-        """
+    # Standard roller chain sizes (ANSI B29.1-2011 and others) in USCS units (inches)
+    # {size: [Pitch, Roller Diameter, Thickness, English name]}
     SprocketReferenceRollerTable = {
         0: [0.250, 0.130, 0.110, "ANSI 25"],
         1: [0.375, 0.200, 0.168, "ANSI 35"],
@@ -156,10 +151,7 @@ class Sprocket:
         def ensure_property(type_, name, doc, default):
             if not hasattr(obj, name):
                 obj.addProperty(type_, name, "Sprocket", locked=True)
-                if callable(default):
-                    setattr(obj, name, default())
-                else:
-                    setattr(obj, name, default)
+                setattr(obj, name, default)
 
         ensure_property("App::PropertyInteger", "NumberOfTeeth", "Number of gear teeth", 50)
         ensure_property("App::PropertyLength", "Pitch", "Chain Pitch", "0.375 in")
@@ -178,7 +170,6 @@ class Sprocket:
         sprocketw = Part.Wire([o.toShape() for o in w.wire])
         obj.Shape = sprocketw
         obj.positionBySupport()
-        return
 
 
 class ViewProviderSprocket:
@@ -198,14 +189,11 @@ class ViewProviderSprocket:
 
     def setEdit(self, vobj, mode):
         taskd = SprocketTaskPanel(self.Object, mode)
-        taskd.obj = vobj.Object
-        taskd.update()
         FreeCADGui.Control.showDialog(taskd)
         return True
 
     def unsetEdit(self, vobj, mode):
         FreeCADGui.Control.closeDialog()
-        return
 
     def dumps(self):
         return None
@@ -253,10 +241,10 @@ class SprocketTaskPanel:
             self.thicknessChanged,
         )
 
-        self.update()
+        self.transferFrom()
 
-        if mode == 0:  # fresh created
-            if self.obj.recompute():  # calculate once
+        if mode == 0:
+            if self.obj.recompute():
                 FreeCAD.Gui.ActiveDocument.ActiveView.sendMessage("ViewFit")
 
     def transferTo(self):
@@ -305,7 +293,7 @@ class SprocketTaskPanel:
             FreeCAD.Gui.ActiveDocument.ActiveView.sendMessage("ViewFit")
 
     def thicknessChanged(self, value):
-        self.obj.Thickness = str(value)
+        self.obj.Thickness = value
         self.obj.recompute()
 
     def getStandardButtons(self):
@@ -317,9 +305,6 @@ class SprocketTaskPanel:
         if button == QtGui.QDialogButtonBox.Apply:
             self.transferTo()
             self.obj.recompute()
-
-    def update(self):
-        self.transferFrom()
 
     def accept(self):
         self.transferTo()

@@ -289,7 +289,13 @@ class SprocketTaskPanel:
         self.form.spinBox_NumberOfTeeth.setValue(self.obj.NumberOfTeeth)
         self.form.Quantity_Pitch.setProperty("value", self.obj.Pitch)
         self.form.Quantity_RollerDiameter.setProperty("value", self.obj.RollerDiameter)
-        self.form.comboBox_SprocketReference.setCurrentText(self.obj.SprocketReference)
+        # Selecting the stored reference must not run sprocketReferenceChanged: that handler
+        # writes the reference's table values over the object's own Pitch, RollerDiameter and
+        # Thickness.
+        combo = self.form.comboBox_SprocketReference
+        was_blocked = combo.blockSignals(True)
+        combo.setCurrentText(self.obj.SprocketReference)
+        combo.blockSignals(was_blocked)
         self.form.Quantity_Thickness.setProperty("value", self.obj.Thickness)
 
     def pitchChanged(self, value):

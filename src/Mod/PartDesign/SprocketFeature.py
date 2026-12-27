@@ -43,7 +43,6 @@ def makeSprocket(name):
     Sprocket(obj)
     if FreeCAD.GuiUp:
         ViewProviderSprocket(obj.ViewObject)
-    # FreeCAD.ActiveDocument.recompute()
     if FreeCAD.GuiUp:
         body = FreeCADGui.ActiveDocument.ActiveView.getActiveObject("pdbody")
         part = FreeCADGui.ActiveDocument.ActiveView.getActiveObject("part")
@@ -56,7 +55,7 @@ def makeSprocket(name):
 
 class CommandSprocket:
     """
-    the Fem Sprocket command definition
+    the Sprocket command definition
     """
 
     def GetResources(self):
@@ -88,10 +87,8 @@ class Sprocket:
     The Sprocket object
     """
 
-    """
-        ANSI B29.1-2011 standard roller chain sizes in USCS units (inches)
-        {size: [Pitch, Roller Diameter]}
-        """
+    # Standard roller chain sizes (ANSI B29.1-2011 and others) in USCS units (inches)
+    # {size: [Pitch, Roller Diameter, Thickness, English name]}
     SprocketReferenceRollerTable = {
         0: [0.250, 0.130, 0.110, "ANSI 25"],
         1: [0.375, 0.200, 0.168, "ANSI 35"],
@@ -255,8 +252,8 @@ class SprocketTaskPanel:
 
         self.update()
 
-        if mode == 0:  # fresh created
-            if self.obj.recompute():  # calculate once
+        if mode == 0:
+            if self.obj.recompute():
                 FreeCAD.Gui.ActiveDocument.ActiveView.sendMessage("ViewFit")
 
     def transferTo(self):
